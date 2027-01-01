@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ko" data-open-mode="manual"><head>
+<html lang="ko" data-open-mode="combined"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#f8f6f0">
@@ -85,10 +85,8 @@ button:focus-visible{outline:1px dashed var(--wine);outline-offset:5px}
 #dateEn{font:400 max(15px,calc(18.5 * var(--u)))/1.25 Roman,Georgia,serif;letter-spacing:.066em;margin-top:calc(4 * var(--u))}
 .tap{display:block;padding-block:calc(24 * var(--u)) 14px;position:relative;letter-spacing:.24em;font-size:max(10px,calc(10.5 * var(--u)))}
 .tap:after{content:"";display:block;background:currentColor;opacity:.7;width:100%;height:1px;margin:6px auto 0;transform:scaleY(.64)}
-html[data-open-mode="manual"] #openLabel{display:flex;align-items:center;justify-content:center;gap:12px;min-height:44px;margin-top:calc(16 * var(--u));padding:10px 25px;border:1px solid var(--wine);color:var(--wine);font:500 14px/1.4 Text,Myungjo,sans-serif;letter-spacing:.055em;background:transparent}
-html[data-open-mode="manual"] #openLabel:after{display:none}
-html[data-open-mode="auto"] #openLabel{padding-bottom:7px}
-#autoHint{font:400 11px/1.5 Text,Myungjo,sans-serif;letter-spacing:.04em;color:#73685e;margin-top:3px}
+html[data-open-mode="combined"] #openLabel{display:flex;align-items:center;justify-content:center;gap:12px;min-height:44px;margin-top:calc(16 * var(--u));padding:10px 25px;border:1px solid var(--wine);color:var(--wine);font:500 14px/1.4 Text,Myungjo,sans-serif;letter-spacing:.055em;background:transparent}
+html[data-open-mode="combined"] #openLabel:after{display:none}
 
 #open:active,.micro:active{opacity:.65}
 #invitation{padding-block:calc(var(--top) + 30 * var(--u)) calc(var(--bot) + 8 * var(--u))}
@@ -486,7 +484,6 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       <span id="salute" lang="en"></span>
       <time id="dateEn" lang="en"></time>
       <span class="tap micro" id="openLabel" lang="ko">청첩장 열기 <span aria-hidden="true">↓</span></span>
-      <span id="autoHint" hidden="">10초 후 자동으로 열립니다</span>
     </button>
   </section>
   <section id="invitation" class="page" hidden="" aria-label="초대장" tabindex="-1">
@@ -1184,16 +1181,8 @@ $('shareInvitation').onclick=async()=>{
 })();
 let autoOpenTimer=0,autoOpenDone=false;
 function cancelAutoOpen(){clearTimeout(autoOpenTimer);autoOpenTimer=0;autoOpenDone=true}
-function configureOpenMode(mode){
-  const automatic=mode==='auto';
-  document.documentElement.dataset.openMode=automatic?'auto':'manual';
-  $('openLabel').lang=automatic?'en':'ko';
-  $('openLabel').replaceChildren(automatic?'Tap to open':'청첩장 열기');
-  if(!automatic){const arrow=el('span','','↓');arrow.setAttribute('aria-hidden','true');$('openLabel').append(arrow)}
-  $('autoHint').hidden=!automatic;
-}
 function queueAutoOpen(){
-  if(autoOpenDone||document.documentElement.dataset.openMode!=='auto'||document.hidden||inStory)return;
+  if(autoOpenDone||document.hidden||inStory)return;
   clearTimeout(autoOpenTimer);
   autoOpenTimer=setTimeout(()=>{
     if(!document.hidden&&!inStory&&!transitioning&&!$('editor')?.open){cancelAutoOpen();switchPage(true)}
@@ -1201,7 +1190,6 @@ function queueAutoOpen(){
 }
 document.addEventListener('visibilitychange',()=>{if(document.hidden){clearTimeout(autoOpenTimer);autoOpenTimer=0}else queueAutoOpen()});
 function init(){
-  configureOpenMode(document.documentElement.dataset.openMode);
   cover.style.opacity='1';updateText();fillPhotos();maintainTime();
   const safeFit=()=>{try{fitText()}catch{}};
   if(document.fonts){document.fonts.ready.then(safeFit,safeFit);
