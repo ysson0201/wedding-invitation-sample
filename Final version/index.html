@@ -332,7 +332,8 @@ html:has(#viewer[open]){overflow:hidden}
 #parking .capacity{color:#665d52;font-size:.98em}
 #parking .request{color:#78363f;margin-top:12px;display:flex;align-items:baseline;gap:5px;line-height:1.75}
 #parking .request span{flex:none;align-self:flex-start}
-#parking .request strong{font-weight:400}
+#parking .request strong{font-weight:400;font-size:clamp(12px,3.33vw,14px);word-break:keep-all;min-width:0}
+@media(max-width:350px){#parking .carpark{font-size:12.5px;word-break:keep-all}}
 #parking .request strong span{display:inline-block}
 @media(max-width:350px){.busgroup dl>div{gap:8px}#subway h4{font-size:13px}#subway h4 i:last-of-type{margin-right:2px}}
 
@@ -622,8 +623,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         </section>
         <section id="parking">
           <h3><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" fill="none" stroke-width="1.45" stroke-linejoin="round" stroke-linecap="round"><rect x="2.5" y="2.5" width="19" height="19" rx="5"></rect><path d="M9.4 17.5v-11h3a3.48 3.48 0 0 1 0 6.96h-3"></path></svg>주차 안내</h3>
-          <p class="carpark">서초동성당 지하주차장 이용<br><span class="capacity">(최대 150대 수용 가능)</span></p>
-          <p class="request"><span aria-hidden="true">＊</span><strong>교통 혼잡이 우려되오니<br>가급적 대중교통을 이용해 주세요.</strong></p>
+          <p class="carpark">서초동성당 지하주차장 이용 <span class="capacity">(최대 150대 수용 가능)</span></p>
+          <p class="request"><span aria-hidden="true">＊</span><strong>교통 혼잡이 우려되오니 가급적 대중교통을 이용해 주세요.</strong></p>
         </section>
       </div>
     </section>
